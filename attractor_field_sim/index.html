@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attractor Field Representation Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <div class="titleBlock">
+        <p class="eyebrow">Symbolic Representation Field</p>
+        <h1>Attractor Field Simulator</h1>
+        <p class="subtext">D is the current representation. A, B, and C are attractors. Weight pulls D, drift moves D, grounding stabilizes D.</p>
+      </div>
+
+      <label class="control full">
+        <span>Preset</span>
+        <select id="presetSelect"></select>
+      </label>
+
+      <div class="gridControls">
+        <label class="control">
+          <span>A weight <b id="aValue">0.04</b></span>
+          <input id="aWeight" type="range" min="0" max="1" step="0.01" value="0.04" />
+        </label>
+        <label class="control">
+          <span>B weight <b id="bValue">0.03</b></span>
+          <input id="bWeight" type="range" min="0" max="1" step="0.01" value="0.03" />
+        </label>
+        <label class="control">
+          <span>C weight <b id="cValue">0.02</b></span>
+          <input id="cWeight" type="range" min="0" max="1" step="0.01" value="0.02" />
+        </label>
+        <label class="control">
+          <span>Drift <b id="driftValue">0.15</b></span>
+          <input id="drift" type="range" min="0" max="1" step="0.01" value="0.15" />
+        </label>
+        <label class="control">
+          <span>Grounding <b id="groundValue">0.10</b></span>
+          <input id="ground" type="range" min="0" max="1" step="0.01" value="0.10" />
+        </label>
+      </div>
+
+      <div class="buttonRow">
+        <button id="resetBtn">Reset D</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="randomizeBtn">Randomize Drift</button>
+      </div>
+
+      <div class="statusCard">
+        <p class="statusTitle">Current State</p>
+        <p id="stateName" class="stateName">quiet diffusion</p>
+        <p id="stateDesc" class="stateDesc">Calm but weakly defined.</p>
+      </div>
+
+      <details>
+        <summary>Legend</summary>
+        <ul>
+          <li><strong>A/B/C</strong>: attractor nodes</li>
+          <li><strong>D</strong>: current representation</li>
+          <li><strong>Weight</strong>: attractor pull strength</li>
+          <li><strong>Drift</strong>: motion, momentum, instability</li>
+          <li><strong>Grounding</strong>: anchoring, damping, coherence</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="stage">
+      <canvas id="fieldCanvas" width="1100" height="780"></canvas>
+      <div class="overlayLabel">D = Current Representation</div>
+    </section>
+  </main>
+
+  <script src="simulation.js"></script>
+</body>
+</html>
